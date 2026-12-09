@@ -14,9 +14,15 @@ export type RouteSegment = 'idle' | 'walked' | 'done'
 export const ROUTE_DEFAULT_DAYS = 4
 export const ROUTE_DEFAULT_CURRENT = 2
 
+/** 노드는 날마다 그리되 이 수를 넘으면(긴 여정) 이 수로 줄여 그린다. 카드 폭(≈310)을 넘어 가로로 넘치지 않게 */
+export const ROUTE_MAX_NODES = 12
+
 export function routeLayout(phase: RouteProgressPhase, days = ROUTE_DEFAULT_DAYS, current = ROUTE_DEFAULT_CURRENT) {
-  const n = Math.max(2, Math.trunc(days))
-  const today = Math.min(n, Math.max(1, Math.trunc(current)))
+  const total = Math.max(2, Math.trunc(days))
+  const todayOfTotal = Math.min(total, Math.max(1, Math.trunc(current)))
+  const n = Math.min(total, ROUTE_MAX_NODES)
+  // 줄여 그릴 때 오늘 노드는 전체 기간 안의 비율 위치에 둔다
+  const today = total === n ? todayOfTotal : Math.round(((todayOfTotal - 1) * (n - 1)) / (total - 1)) + 1
   const nodes: RouteNode[] = []
   const segments: RouteSegment[] = []
 
@@ -31,7 +37,7 @@ export function routeLayout(phase: RouteProgressPhase, days = ROUTE_DEFAULT_DAYS
   for (let day = 1; day < n; day++) {
     segments.push(phase === 'ended' ? 'done' : phase === 'ongoing' && day < today ? 'walked' : 'idle')
   }
-  return { nodes, segments, days: n, current: today }
+  return { nodes, segments, days: total, current: todayOfTotal }
 }
 
 /** 레일의 접근성 이름. 날짜는 옆에 글자로 보이니 단계만 말한다. */

@@ -74,6 +74,8 @@ export function MemberPanel({ open, onClose, trip }: MemberPanelProps) {
         {trip.inviteCode && (
           <div className="px-5 pt-6">
             <RowTone
+              // 패널 폭 300 안에서 코드(7자)가 잘리지 않게
+              compact
               label="초대코드"
               value={formatInviteCode(trip.inviteCode)}
               accessory={<InviteQrButton size="s" onClick={() => setQrOpen(true)} />}

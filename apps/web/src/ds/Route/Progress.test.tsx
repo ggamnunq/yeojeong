@@ -27,6 +27,17 @@ describe('routeLayout', () => {
     expect(routeLayout('upcoming', 1).nodes).toEqual(['start', 'end'])
   })
 
+  it('긴 여정은 노드를 12개로 줄이고 오늘은 비율 위치에 둔다(가로 넘침 방지) · 라벨은 실제 일수', () => {
+    const l = routeLayout('ongoing', 370, 185)
+    expect(l.nodes).toHaveLength(12)
+    expect(l.nodes.filter((n) => n === 'now')).toHaveLength(1)
+    expect(l.nodes[0]).not.toBe('now')
+    expect(l.days).toBe(370)
+    expect(routeLayout('ended', 370).nodes).toHaveLength(12)
+    expect(routeLabel('ongoing', 370, 185)).toBe('370일 중 185일차')
+    expect(routeLayout('ongoing', 12, 3).nodes).toHaveLength(12)
+  })
+
   it('접근성 이름은 단계만 말한다', () => {
     expect(routeLabel('upcoming')).toBe('출발 전')
     expect(routeLabel('ongoing')).toBe('4일 중 2일차')

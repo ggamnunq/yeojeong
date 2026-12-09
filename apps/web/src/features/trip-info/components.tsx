@@ -77,11 +77,14 @@ export function MemberAvatars({ members, onAdd }: MemberAvatarsProps) {
       <ul
         className={clsx(
           'flex',
-          scroll ? '-mx-gutter gap-3 overflow-x-auto px-gutter' : clsx('justify-between', onAdd ? 'px-1' : 'px-2'),
+          scroll
+            ? '-mx-gutter gap-3 overflow-x-auto px-gutter'
+            : // 칸 폭을 똑같이 나눠 왼쪽부터 채운다(2명이어도 양 끝으로 벌어지지 않는다). 4칸이면 줄 전체에 균등
+              clsx('grid', slots <= 4 ? 'grid-cols-4' : 'grid-cols-5'),
         )}
       >
         {ordered.map((m) => (
-          <li key={m.membershipId} className="flex max-w-18 min-w-12 shrink-0 flex-col items-center gap-2">
+          <li key={m.membershipId} className={clsx('flex flex-col items-center gap-2', scroll ? 'max-w-18 min-w-12 shrink-0' : 'min-w-0 px-1')}>
             <Avatar name={m.nickname} src={m.profileImageUrl} joinOrder={m.joinOrder} me={m.isMe} size="l" alt="" />
             <span className="flex max-w-full items-center gap-1">
               {m.role === 'LEADER' && <LeaderCrown />}
@@ -91,7 +94,7 @@ export function MemberAvatars({ members, onAdd }: MemberAvatarsProps) {
           </li>
         ))}
         {onAdd && (
-          <li className="flex min-w-12 shrink-0">
+          <li className={clsx('flex', scroll ? 'min-w-12 shrink-0' : 'min-w-0 px-1')}>
             <button
               type="button"
               onClick={onAdd}
