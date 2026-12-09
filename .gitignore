@@ -51,3 +51,5 @@ docs/legal/*
 docs/legal/v*/README.md
 # 개정 작업본(docs/legal/v0.N-draft/)은 게시 전이라 올리지 않는다 — 위 !docs/legal/v0.*/ 예외에 걸리므로 다시 제외
 docs/legal/*-draft/
+# 개발 현황 대시보드 작업본(docs/dashboard/)은 올리지 않는다
+docs/dashboard/
