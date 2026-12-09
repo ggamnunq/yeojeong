@@ -17,12 +17,18 @@ export type RowToneProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   action?: RowToneAction
   /** Action 왼쪽에 나란히 둘 버튼(간격 8) — 초대코드 「QR 코드」(W8). 같은 크기(Button S)·톤(Secondary)으로 맞춘다 */
   accessory?: ReactNode
+  /** 좁은 자리(그룹원 패널 폭 300)용: 안쪽 여백 20/16 → 16/12 · 간격 12 → 8. 코드가 잘리지 않게 */
+  compact?: boolean
   children?: never
 }
 
-export function RowTone({ label, value, action, accessory, className, ...rest }: RowToneProps) {
+export function RowTone({ label, value, action, accessory, compact = false, className, ...rest }: RowToneProps) {
   return (
-    <div className={clsx('flex w-full items-center justify-between gap-3 rounded-lg bg-subtle py-4 pr-4 pl-5', className)} {...rest}>
+    <div className={clsx(
+        'flex w-full items-center justify-between rounded-lg bg-subtle py-4',
+        compact ? 'gap-2 pr-3 pl-4' : 'gap-3 pr-4 pl-5',
+        className,
+      )} {...rest}>
       <p className="flex min-w-0 flex-col gap-0.5">
         <span className="text-caption text-tertiary">{label}</span>
         {/* Figma 값 = Amount/M 서체 · 크기에 자간만 2(텍스트 스타일 없음) */}

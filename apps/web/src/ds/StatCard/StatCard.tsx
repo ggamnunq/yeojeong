@@ -27,6 +27,9 @@ export function StatCard({ type = 'default', size = 'l', label, amount, sub, ico
   const brand = type === 'brand'
   const hero = type === 'hero'
   const inverse = brand || hero
+  const amountText = formatKrw(amount)
+  // 영웅 금액이 13자(₩10억 이상)를 넘으면 한 단계 작게 — 좁은 폭(360)에서 오른쪽이 잘리지 않게
+  const heroSize = amountText.length > 12 ? 'text-amount-l' : 'text-amount-xl'
   return (
     <div
       className={clsx(
@@ -51,11 +54,11 @@ export function StatCard({ type = 'default', size = 'l', label, amount, sub, ico
       <p
         className={clsx(
           'font-amount whitespace-nowrap',
-          hero ? 'text-amount-xl' : size === 'l' ? 'text-amount-l' : 'text-amount-m',
+          hero ? heroSize : size === 'l' ? 'text-amount-l' : 'text-amount-m',
           inverse ? 'text-inverse' : 'text-amount-default',
         )}
       >
-        {formatKrw(amount)}
+        {amountText}
       </p>
       {!hero && sub != null && <p className={clsx('text-caption', brand ? 'text-inverse opacity-80' : 'text-tertiary')}>{sub}</p>}
     </div>
